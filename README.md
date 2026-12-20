@@ -1,4 +1,5 @@
 # Supply Chain Lakehouse
+![CI](https://github.com/Soumya1698/supply-chain-lakehouse/actions/workflows/ci.yml/badge.svg)
 
 PySpark + Delta Lake medallion pipeline (Bronze, Silver, Gold) for supply chain data, targeting Azure Databricks.
 
