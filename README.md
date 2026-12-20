@@ -5,7 +5,7 @@ PySpark + Delta Lake medallion pipeline (Bronze, Silver, Gold) for supply chain 
 ## Status
 - [x] Synthetic data generator
 - [x] Bronze layer
-- [ ] Silver layer
+- [x] Silver layer
 - [ ] Gold layer
 - [ ] Tests and CI
 - [ ] Azure Databricks and Unity Catalog
