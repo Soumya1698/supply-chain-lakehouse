@@ -20,6 +20,12 @@ flowchart LR
 | Quarantine | purchase_orders | Rows rejected by validation, each with a `reject_reason`. |
 | Gold | supplier_performance, monthly_spend_by_category | Supplier on-time rate and spend, and monthly spend by product category. |
 
+## Lineage
+
+Unity Catalog lineage for `gold.supplier_performance`, captured from the Databricks run:
+
+![Lineage graph](docs/lineage.png)
+
 ## Data
 
 `src/generate_data.py` creates reproducible synthetic data (fixed seed): 200 suppliers, 500 products, about 50,000 purchase orders and their shipments. About 8% of orders are deliberately dirty (negative quantity, blank order date, inconsistent status casing) and about 1% are duplicated, so the cleaning logic has real work to do.
