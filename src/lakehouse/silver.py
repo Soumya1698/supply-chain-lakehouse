@@ -1,7 +1,6 @@
 from pyspark.sql import Column, DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 
-from lakehouse.spark_session import get_spark
 
 BRONZE = "data/lakehouse/bronze"
 SILVER = "data/lakehouse/silver"
@@ -88,6 +87,7 @@ def write_delta(df: DataFrame, path: str) -> None:
 
 
 def main() -> None:
+    from lakehouse.spark_session import get_spark
     spark = get_spark("silver")
     spark.sparkContext.setLogLevel("WARN")
 

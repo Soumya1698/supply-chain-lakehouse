@@ -2,7 +2,6 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from lakehouse.silver import write_delta
-from lakehouse.spark_session import get_spark
 
 SILVER = "data/lakehouse/silver"
 GOLD = "data/lakehouse/gold"
@@ -55,6 +54,7 @@ def read_silver(spark: SparkSession, table: str) -> DataFrame:
 
 
 def main() -> None:
+    from lakehouse.spark_session import get_spark
     spark = get_spark("gold")
     spark.sparkContext.setLogLevel("WARN")
 

@@ -3,7 +3,6 @@ import uuid
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
-from lakehouse.spark_session import get_spark
 
 LANDING = "data/landing"
 BRONZE = "data/lakehouse/bronze"
@@ -37,6 +36,7 @@ def write_bronze(df: DataFrame, table: str) -> None:
 
 
 def main() -> None:
+    from lakehouse.spark_session import get_spark
     spark = get_spark("bronze")
     spark.sparkContext.setLogLevel("WARN")
     batch_id = uuid.uuid4().hex[:8]
