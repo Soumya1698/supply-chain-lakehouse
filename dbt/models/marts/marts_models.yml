@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: mart_supplier_performance
+    columns:
+      - name: supplier_id
+        tests: [unique, not_null]
+  - name: mart_monthly_spend_by_category
+    columns:
+      - name: order_month
+        tests: [not_null]
+      - name: category
+        tests: [not_null]

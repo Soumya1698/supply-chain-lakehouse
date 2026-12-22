@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_suppliers
+    columns:
+      - name: supplier_id
+        tests: [unique, not_null]
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: stg_purchase_orders
+    columns:
+      - name: po_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['OPEN', 'SHIPPED', 'DELIVERED', 'CANCELLED']
+      - name: supplier_id
+        tests:
+          - relationships:
+              to: ref('stg_suppliers')
+              field: supplier_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+  - name: stg_shipments
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]

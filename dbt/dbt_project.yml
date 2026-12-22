@@ -1,0 +1,11 @@
+name: 'supply_chain_dbt'
+version: '1.0.0'
+profile: 'supply_chain_dbt'
+model-paths: ["models"]
+
+models:
+  supply_chain_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

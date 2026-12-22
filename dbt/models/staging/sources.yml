@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: silver
+    database: workspace
+    schema: silver
+    tables:
+      - name: suppliers
+      - name: products
+      - name: purchase_orders
+      - name: shipments
