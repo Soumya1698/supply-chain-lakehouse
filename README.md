@@ -45,6 +45,23 @@ Unity Catalog lineage for `gold.supplier_performance`, captured from the Databri
 - **Transformations are plain functions** that take and return DataFrames, with Spark session setup kept separate. That makes them unit-testable.
 - **Tests and CI.** 9 pytest tests cover the cleaning and KPI logic. GitHub Actions runs them on Python 3.12 and 3.14 with Java 17.
 
+## dbt analytics layer
+
+On top of Silver, a dbt project (`dbt/`) builds an analytics layer in `workspace.analytics` on a Databricks SQL warehouse:
+
+- **Staging views** (`stg_*`) select the business columns from the Silver tables.
+- **Marts** (`mart_supplier_performance`, `mart_monthly_spend_by_category`) rebuild the Gold KPIs in SQL.
+- **15 dbt tests** cover unique and not-null keys, accepted order statuses, and supplier and product relationships.
+- **Reconciliation:** a row-by-row comparison shows 0 differences between the dbt marts and the PySpark Gold tables.
+
+```bash
+pip install -r requirements-dbt.txt
+export DATABRICKS_TOKEN=...   # personal access token, never committed
+cd dbt && dbt build
+```
+
+The connection profile lives in `~/.dbt/profiles.yml`, outside the repo.
+
 ## Run locally
 
 Requires Java 17 and Python 3.10 or newer.
